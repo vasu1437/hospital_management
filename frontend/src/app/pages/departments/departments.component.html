@@ -1,0 +1,24 @@
+<section class="page-heading"><div><div class="eyebrow">MASTER DATA</div><h1>Departments</h1><p>Organise clinic departments and their locations.</p></div></section>
+@if (error) { <div class="alert alert-error">{{ error }}</div> }
+@if (message) { <div class="alert alert-success">{{ message }}</div> }
+<div class="form-layout">
+  <section class="card"><div class="card-header"><div><h2>{{ editingId === null ? 'Add department' : 'Edit department' }}</h2><p>Department details and availability</p></div></div>
+    <div class="card-body"><form #departmentForm="ngForm" (ngSubmit)="save()">
+      <div class="form-grid">
+        <div class="field"><label for="deptCode">Department code *</label><input id="deptCode" name="departmentCode" [(ngModel)]="form.departmentCode" required maxlength="30" placeholder="e.g. CARD"></div>
+        <div class="field"><label for="deptName">Department name *</label><input id="deptName" name="departmentName" [(ngModel)]="form.departmentName" required maxlength="100" placeholder="e.g. Cardiology"></div>
+        <div class="field full"><label for="deptLocation">Location</label><input id="deptLocation" name="location" [(ngModel)]="form.location" maxlength="120" placeholder="Block / floor / room"></div>
+        @if (editingId !== null) { <div class="field full"><label class="check-label"><input type="checkbox" name="active" [(ngModel)]="form.active"> Department active</label></div> }
+      </div>
+      <div class="form-actions"><button class="btn btn-light" type="button" (click)="reset()">Clear</button><button class="btn btn-primary" type="submit" [disabled]="departmentForm.invalid">{{ editingId === null ? 'Create department' : 'Save changes' }}</button></div>
+    </form></div>
+  </section>
+  <section class="card"><div class="card-header"><div><h2>Department directory</h2><p>All departments, including deactivated records</p></div><span class="result-count">{{ filtered.length }} records</span></div>
+    <div class="list-toolbar"><input class="search-box" type="search" [(ngModel)]="search" name="search" placeholder="Search code, name or location"><span class="result-count">{{ filtered.length }} results</span></div>
+    @if (loading) { <div class="loading">Loading departments…</div> }
+    @else if (filtered.length === 0) { <div class="empty-state"><strong>No departments found</strong>Create a department or change your search.</div> }
+    @else { <div class="table-wrap"><table><thead><tr><th>Department</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+      @for (item of filtered; track item.departmentId) { <tr><td><div class="cell-main">{{ item.departmentName }}</div><div class="cell-sub">{{ item.departmentCode }}</div></td><td>{{ item.location || '—' }}</td><td><span class="pill" [class.active]="item.active" [class.inactive]="!item.active">{{ item.active ? 'Active' : 'Inactive' }}</span></td><td><div class="actions"><button class="btn btn-light btn-small" type="button" (click)="toggleDetails(item.departmentId)">Details</button><button class="btn btn-light btn-small" type="button" (click)="edit(item)">Edit</button><button class="btn btn-danger btn-small" type="button" (click)="deactivate(item)" [disabled]="!item.active">Deactivate</button></div></td></tr> @if (expandedId === item.departmentId) { <tr class="details-row"><td colspan="4"><div class="detail-strip"><span><b>Record ID</b>{{ item.departmentId }}</span><span><b>Department code</b>{{ item.departmentCode }}</span><span><b>Name</b>{{ item.departmentName }}</span><span><b>Location</b>{{ item.location || 'Not specified' }}</span><span><b>Active</b>{{ item.active ? 'Yes' : 'No' }}</span></div></td></tr> } }
+    </tbody></table></div> }
+  </section>
+</div>

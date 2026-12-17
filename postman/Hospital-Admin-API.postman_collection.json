@@ -1,0 +1,505 @@
+{
+  "info": {
+    "_postman_id": "d84a8d9e-45ab-4f95-9cb7-b117c1f9a311",
+    "name": "Hospital Appointment and Patient Administration API",
+    "description": "Student project collection. Set baseUrl to http://localhost:8080 and create records before running dependent requests. No authentication is configured in this academic demo.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "departmentId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "doctorId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "patientId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "slotId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "appointmentId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Dashboard summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Counts and today schedule.",
+            "url": "{{baseUrl}}/api/dashboard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Departments",
+      "item": [
+        {
+          "name": "List departments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": "{{baseUrl}}/api/departments"
+          }
+        },
+        {
+          "name": "Get department",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": "{{baseUrl}}/api/departments/{{departmentId}}"
+          }
+        },
+        {
+          "name": "Create department",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "url": "{{baseUrl}}/api/departments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"departmentCode\": \"CARD\",\n  \"departmentName\": \"Cardiology\",\n  \"location\": \"Block A\",\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update department",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "url": "{{baseUrl}}/api/departments/{{departmentId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"departmentCode\": \"CARD\",\n  \"departmentName\": \"Cardiology\",\n  \"location\": \"Block A - Floor 2\",\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Deactivate department",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Soft deactivates department; its doctors are deactivated and available slots blocked.",
+            "url": "{{baseUrl}}/api/departments/{{departmentId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Doctors",
+      "item": [
+        {
+          "name": "List doctors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": "{{baseUrl}}/api/doctors"
+          }
+        },
+        {
+          "name": "Get doctor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": "{{baseUrl}}/api/doctors/{{doctorId}}"
+          }
+        },
+        {
+          "name": "Create doctor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "url": "{{baseUrl}}/api/doctors",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctorCode\": \"DOC100\",\n  \"fullName\": \"Dr. Sample Doctor\",\n  \"qualification\": \"MBBS, MD\",\n  \"phone\": \"9876500000\",\n  \"email\": \"sample.doctor@example.com\",\n  \"departmentId\": 1,\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update doctor",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "url": "{{baseUrl}}/api/doctors/{{doctorId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctorCode\": \"DOC100\",\n  \"fullName\": \"Dr. Sample Doctor\",\n  \"qualification\": \"MBBS, MD\",\n  \"phone\": \"9876500000\",\n  \"email\": \"sample.doctor@example.com\",\n  \"departmentId\": 1,\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Deactivate doctor",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Soft deactivates doctor and blocks future available slots.",
+            "url": "{{baseUrl}}/api/doctors/{{doctorId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patients",
+      "item": [
+        {
+          "name": "List patients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": "{{baseUrl}}/api/patients"
+          }
+        },
+        {
+          "name": "Get patient",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": "{{baseUrl}}/api/patients/{{patientId}}"
+          }
+        },
+        {
+          "name": "Create patient",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "url": "{{baseUrl}}/api/patients",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientCode\": \"PAT100\",\n  \"fullName\": \"Sample Patient\",\n  \"dateOfBirth\": \"2001-05-12\",\n  \"gender\": \"Prefer not to say\",\n  \"phone\": \"9876512345\",\n  \"email\": \"sample.patient@example.com\",\n  \"address\": \"Bengaluru\",\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update patient",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "url": "{{baseUrl}}/api/patients/{{patientId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientCode\": \"PAT100\",\n  \"fullName\": \"Sample Patient\",\n  \"dateOfBirth\": \"2001-05-12\",\n  \"gender\": \"Prefer not to say\",\n  \"phone\": \"9876512345\",\n  \"email\": \"sample.patient@example.com\",\n  \"address\": \"Bengaluru\",\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Deactivate patient",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Soft deactivates patient; appointment history remains.",
+            "url": "{{baseUrl}}/api/patients/{{patientId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Availability slots",
+      "item": [
+        {
+          "name": "List slots",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": "{{baseUrl}}/api/availability-slots"
+          }
+        },
+        {
+          "name": "List only available slots",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": "{{baseUrl}}/api/availability-slots?status=AVAILABLE"
+          }
+        },
+        {
+          "name": "Get slot",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": "{{baseUrl}}/api/availability-slots/{{slotId}}"
+          }
+        },
+        {
+          "name": "Create slot",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "url": "{{baseUrl}}/api/availability-slots",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctorId\": 1,\n  \"slotDate\": \"2030-05-15\",\n  \"startTime\": \"09:00:00\",\n  \"endTime\": \"09:30:00\",\n  \"slotStatus\": \"AVAILABLE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update slot",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "url": "{{baseUrl}}/api/availability-slots/{{slotId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctorId\": 1,\n  \"slotDate\": \"2030-05-15\",\n  \"startTime\": \"09:30:00\",\n  \"endTime\": \"10:00:00\",\n  \"slotStatus\": \"AVAILABLE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Remove or block slot",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Physically removes an unused slot; blocks a slot with appointment history. Booked slots cannot be removed.",
+            "url": "{{baseUrl}}/api/availability-slots/{{slotId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "List appointments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": "{{baseUrl}}/api/appointments"
+          }
+        },
+        {
+          "name": "List booked appointments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": "{{baseUrl}}/api/appointments?status=BOOKED"
+          }
+        },
+        {
+          "name": "Get appointment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": "{{baseUrl}}/api/appointments/{{appointmentId}}"
+          }
+        },
+        {
+          "name": "Book appointment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "url": "{{baseUrl}}/api/appointments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": 1,\n  \"slotId\": 1,\n  \"reasonForVisit\": \"General consultation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update appointment details / slot",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "",
+            "url": "{{baseUrl}}/api/appointments/{{appointmentId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": 1,\n  \"slotId\": 2,\n  \"reasonForVisit\": \"Follow-up visit label\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reschedule appointment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Creates a new BOOKED record and marks the previous row RESCHEDULED.",
+            "url": "{{baseUrl}}/api/appointments/{{appointmentId}}/reschedule",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"newSlotId\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cancel appointment",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "description": "Marks appointment CANCELLED and releases its slot.",
+            "url": "{{baseUrl}}/api/appointments/{{appointmentId}}"
+          }
+        },
+        {
+          "name": "Mark appointment completed",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "description": "Allowed only when appointment date is today or in the past.",
+            "url": "{{baseUrl}}/api/appointments/{{appointmentId}}/status?value=COMPLETED"
+          }
+        },
+        {
+          "name": "Mark appointment no-show",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "description": "Allowed only when appointment date is today or in the past.",
+            "url": "{{baseUrl}}/api/appointments/{{appointmentId}}/status?value=NO_SHOW"
+          }
+        }
+      ]
+    }
+  ]
+}

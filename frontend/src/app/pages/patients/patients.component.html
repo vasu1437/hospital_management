@@ -1,0 +1,25 @@
+<section class="page-heading"><div><div class="eyebrow">PATIENT ADMINISTRATION</div><h1>Patient registration</h1><p>Maintain contact and registration details. Do not enter diagnoses or clinical notes.</p></div></section>
+@if (error) { <div class="alert alert-error">{{ error }}</div> }
+@if (message) { <div class="alert alert-success">{{ message }}</div> }
+<div class="form-layout">
+  <section class="card"><div class="card-header"><div><h2>{{ editingId === null ? 'Register patient' : 'Edit patient' }}</h2><p>Basic demographic and contact details</p></div></div>
+    <div class="card-body"><form #patientForm="ngForm" (ngSubmit)="save()"><div class="form-grid">
+      <div class="field"><label for="patientCode">Patient code *</label><input id="patientCode" name="patientCode" [(ngModel)]="form.patientCode" required maxlength="30" placeholder="PAT001"></div>
+      <div class="field"><label for="patientName">Full name *</label><input id="patientName" name="fullName" [(ngModel)]="form.fullName" required maxlength="120" placeholder="Patient full name"></div>
+      <div class="field"><label for="dateOfBirth">Date of birth *</label><input id="dateOfBirth" name="dateOfBirth" [(ngModel)]="form.dateOfBirth" type="date" [max]="maxDateOfBirth" required></div>
+      <div class="field"><label for="gender">Gender *</label><select id="gender" name="gender" [(ngModel)]="form.gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></div>
+      <div class="field"><label for="patientPhone">Phone *</label><input id="patientPhone" name="phone" [(ngModel)]="form.phone" required pattern="[0-9+() .-]{7,20}" placeholder="Contact number"></div>
+      <div class="field"><label for="patientEmail">Email</label><input id="patientEmail" name="email" [(ngModel)]="form.email" type="email" maxlength="150" placeholder="patient@example.com"></div>
+      <div class="field full"><label for="patientAddress">Address</label><input id="patientAddress" name="address" [(ngModel)]="form.address" maxlength="250" placeholder="City / area"></div>
+      @if (editingId !== null) { <div class="field full"><label class="check-label"><input type="checkbox" name="active" [(ngModel)]="form.active"> Patient active</label></div> }
+    </div><div class="form-actions"><button class="btn btn-light" type="button" (click)="reset()">Clear</button><button class="btn btn-primary" type="submit" [disabled]="patientForm.invalid">{{ editingId === null ? 'Register patient' : 'Save changes' }}</button></div></form><p class="helper-note">Privacy note: this project stores administrative profile information only. Do not use real patient information during demonstrations.</p></div>
+  </section>
+  <section class="card"><div class="card-header"><div><h2>Patient directory</h2><p>Searchable patient records</p></div><span class="result-count">{{ filtered.length }} records</span></div>
+    <div class="list-toolbar"><input class="search-box" type="search" [(ngModel)]="search" name="search" placeholder="Search name, patient code or phone"><span class="result-count">{{ filtered.length }} results</span></div>
+    @if (loading) { <div class="loading">Loading patients…</div> } @else if (filtered.length === 0) { <div class="empty-state"><strong>No patients found</strong>Register a patient or change your search.</div> } @else {
+      <div class="table-wrap"><table><thead><tr><th>Patient</th><th>Date of birth</th><th>Contact</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+        @for (p of filtered; track p.patientId) { <tr><td><div class="cell-main">{{ p.fullName }}</div><div class="cell-sub">{{ p.patientCode }} · {{ p.gender }}</div></td><td>{{ p.dateOfBirth }}</td><td><div>{{ p.phone }}</div><div class="cell-sub">{{ p.email || '' }}</div></td><td><span class="pill" [class.active]="p.active" [class.inactive]="!p.active">{{ p.active ? 'Active' : 'Inactive' }}</span></td><td><div class="actions"><button class="btn btn-light btn-small" type="button" (click)="toggleDetails(p.patientId)">Details</button><button class="btn btn-light btn-small" type="button" (click)="edit(p)">Edit</button><button class="btn btn-danger btn-small" type="button" (click)="deactivate(p)" [disabled]="!p.active">Deactivate</button></div></td></tr> @if (expandedId === p.patientId) { <tr class="details-row"><td colspan="5"><div class="detail-strip"><span><b>Record ID</b>{{ p.patientId }}</span><span><b>Patient code</b>{{ p.patientCode }}</span><span><b>Name</b>{{ p.fullName }}</span><span><b>Date of birth</b>{{ p.dateOfBirth }}</span><span><b>Gender</b>{{ p.gender }}</span><span><b>Phone</b>{{ p.phone }}</span><span><b>Email</b>{{ p.email || 'Not specified' }}</span><span><b>Address</b>{{ p.address || 'Not specified' }}</span></div></td></tr> } }
+      </tbody></table></div>
+    }
+  </section>
+</div>

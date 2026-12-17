@@ -1,0 +1,24 @@
+<section class="page-heading"><div><div class="eyebrow">MASTER DATA</div><h1>Doctor directory</h1><p>Manage doctors, qualifications and department assignments.</p></div></section>
+@if (error) { <div class="alert alert-error">{{ error }}</div> }
+@if (message) { <div class="alert alert-success">{{ message }}</div> }
+<div class="form-layout">
+  <section class="card"><div class="card-header"><div><h2>{{ editingId === null ? 'Add doctor' : 'Edit doctor' }}</h2><p>Doctor profile details</p></div></div>
+    <div class="card-body"><form #doctorForm="ngForm" (ngSubmit)="save()"><div class="form-grid">
+      <div class="field"><label for="doctorCode">Doctor code *</label><input id="doctorCode" name="doctorCode" [(ngModel)]="form.doctorCode" required maxlength="30" placeholder="DOC001"></div>
+      <div class="field"><label for="doctorName">Full name *</label><input id="doctorName" name="fullName" [(ngModel)]="form.fullName" required maxlength="120" placeholder="Dr. Full Name"></div>
+      <div class="field"><label for="qualification">Qualification</label><input id="qualification" name="qualification" [(ngModel)]="form.qualification" maxlength="100" placeholder="MBBS, MD"></div>
+      <div class="field"><label for="doctorPhone">Phone</label><input id="doctorPhone" name="phone" [(ngModel)]="form.phone" pattern="[0-9+() .-]{7,20}" placeholder="Contact number"></div>
+      <div class="field full"><label for="doctorEmail">Email</label><input id="doctorEmail" name="email" [(ngModel)]="form.email" type="email" maxlength="150" placeholder="doctor@example.com"></div>
+      <div class="field full"><label for="doctorDepartment">Department *</label><select id="doctorDepartment" name="departmentId" [(ngModel)]="form.departmentId" required><option [ngValue]="0" disabled>Select department</option>@for (d of activeDepartments; track d.departmentId) { <option [ngValue]="d.departmentId">{{ d.departmentName }}</option> }</select>@if (activeDepartments.length === 0) { <span class="field-hint">Create an active department first.</span> }</div>
+      @if (editingId !== null) { <div class="field full"><label class="check-label"><input type="checkbox" name="active" [(ngModel)]="form.active"> Doctor active</label></div> }
+    </div><div class="form-actions"><button class="btn btn-light" type="button" (click)="reset()">Clear</button><button class="btn btn-primary" type="submit" [disabled]="doctorForm.invalid || activeDepartments.length === 0">{{ editingId === null ? 'Create doctor' : 'Save changes' }}</button></div></form></div>
+  </section>
+  <section class="card"><div class="card-header"><div><h2>Doctor directory</h2><p>Profiles linked to clinic departments</p></div><span class="result-count">{{ filtered.length }} records</span></div>
+    <div class="list-toolbar"><input class="search-box" type="search" [(ngModel)]="search" name="search" placeholder="Search name, code or department"><span class="result-count">{{ filtered.length }} results</span></div>
+    @if (loading) { <div class="loading">Loading doctors…</div> } @else if (filtered.length === 0) { <div class="empty-state"><strong>No doctors found</strong>Add a doctor or change your search.</div> } @else {
+      <div class="table-wrap"><table><thead><tr><th>Doctor</th><th>Department</th><th>Contact</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+        @for (d of filtered; track d.doctorId) { <tr><td><div class="cell-main">{{ d.fullName }}</div><div class="cell-sub">{{ d.doctorCode }} · {{ d.qualification || 'Qualification not entered' }}</div></td><td>{{ d.departmentName }}</td><td><div>{{ d.phone || '—' }}</div><div class="cell-sub">{{ d.email || '' }}</div></td><td><span class="pill" [class.active]="d.active" [class.inactive]="!d.active">{{ d.active ? 'Active' : 'Inactive' }}</span></td><td><div class="actions"><button class="btn btn-light btn-small" type="button" (click)="toggleDetails(d.doctorId)">Details</button><button class="btn btn-light btn-small" type="button" (click)="edit(d)">Edit</button><button class="btn btn-danger btn-small" type="button" (click)="deactivate(d)" [disabled]="!d.active">Deactivate</button></div></td></tr> @if (expandedId === d.doctorId) { <tr class="details-row"><td colspan="5"><div class="detail-strip"><span><b>Record ID</b>{{ d.doctorId }}</span><span><b>Doctor code</b>{{ d.doctorCode }}</span><span><b>Name</b>{{ d.fullName }}</span><span><b>Qualification</b>{{ d.qualification || 'Not specified' }}</span><span><b>Phone</b>{{ d.phone || 'Not specified' }}</span><span><b>Email</b>{{ d.email || 'Not specified' }}</span><span><b>Department</b>{{ d.departmentName }}</span></div></td></tr> } }
+      </tbody></table></div>
+    }
+  </section>
+</div>

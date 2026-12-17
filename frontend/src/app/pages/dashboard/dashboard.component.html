@@ -1,0 +1,34 @@
+<section class="page-heading">
+  <div><div class="eyebrow">CLINIC OVERVIEW</div><h1>Good day, Admin</h1><p>Here is what is happening across your clinic today.</p></div>
+  <div class="heading-date">{{ todayLabel }}</div>
+</section>
+@if (error) { <div class="alert alert-error">{{ error }}</div> }
+<div class="stat-grid">
+  <article class="card stat-card"><div class="stat-top"><span>Departments</span><span class="stat-icon">▦</span></div><div class="stat-value">{{ summary?.departments ?? '—' }}</div><div class="stat-foot">Active clinic departments</div></article>
+  <article class="card stat-card"><div class="stat-top"><span>Active doctors</span><span class="stat-icon">✚</span></div><div class="stat-value">{{ summary?.activeDoctors ?? '—' }}</div><div class="stat-foot">Available in the directory</div></article>
+  <article class="card stat-card"><div class="stat-top"><span>Registered patients</span><span class="stat-icon">♙</span></div><div class="stat-value">{{ summary?.activePatients ?? '—' }}</div><div class="stat-foot">Active patient profiles</div></article>
+  <article class="card stat-card"><div class="stat-top"><span>Available slots</span><span class="stat-icon">▣</span></div><div class="stat-value">{{ summary?.availableSlots ?? '—' }}</div><div class="stat-foot">Open appointment slots</div></article>
+</div>
+<div class="dashboard-grid">
+  <section class="card">
+    <div class="card-header"><div><h2>Today's appointments</h2><p>Confirmed appointments scheduled for today</p></div><span class="pill booked">{{ summary?.todayAppointments ?? 0 }} booked</span></div>
+    @if (!summary) { <div class="loading">Loading dashboard…</div> }
+    @else if (summary.todaysSchedule.length === 0) { <div class="empty-state"><strong>No appointments for today</strong>New bookings will appear here.</div> }
+    @else {
+      <div class="table-wrap"><table><thead><tr><th>Time</th><th>Patient</th><th>Doctor</th><th>Reference</th></tr></thead><tbody>
+        @for (item of summary.todaysSchedule; track item.appointmentId) {
+          <tr><td class="cell-main">{{ item.startTime.slice(0,5) }}</td><td><div class="cell-main">{{ item.patientName }}</div></td><td>{{ item.doctorName }}</td><td>{{ item.appointmentNumber }}</td></tr>
+        }
+      </tbody></table></div>
+    }
+  </section>
+  <section class="card">
+    <div class="card-header"><div><h2>Quick actions</h2><p>Jump to common administration tasks</p></div></div>
+    <div class="card-body"><div class="quick-grid">
+      <a class="quick-link" routerLink="/patients"><span class="quick-symbol">＋</span><span><strong>Register patient</strong><small>Create a patient profile</small></span></a>
+      <a class="quick-link" routerLink="/doctors"><span class="quick-symbol">✚</span><span><strong>Add doctor</strong><small>Manage clinic directory</small></span></a>
+      <a class="quick-link" routerLink="/availability"><span class="quick-symbol">▣</span><span><strong>Add availability</strong><small>Create doctor slots</small></span></a>
+      <a class="quick-link" routerLink="/appointments"><span class="quick-symbol">▤</span><span><strong>Book appointment</strong><small>Reserve an open slot</small></span></a>
+    </div><p class="helper-note">Dashboard values are read from the Spring Boot API and MySQL database. Refresh after changing records.</p></div>
+  </section>
+</div>

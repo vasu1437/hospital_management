@@ -1,0 +1,21 @@
+<section class="page-heading"><div><div class="eyebrow">SCHEDULING</div><h1>Doctor availability</h1><p>Create time slots for active doctors. Overlapping slots for the same doctor are not allowed.</p></div></section>
+@if (error) { <div class="alert alert-error">{{ error }}</div> }
+@if (message) { <div class="alert alert-success">{{ message }}</div> }
+<div class="form-layout">
+  <section class="card"><div class="card-header"><div><h2>{{ editingId === null ? 'Create availability' : 'Edit availability' }}</h2><p>Choose a doctor, date and time range</p></div></div>
+    <div class="card-body"><form #slotForm="ngForm" (ngSubmit)="save()"><div class="form-grid">
+      <div class="field full"><label for="slotDoctor">Doctor *</label><select id="slotDoctor" name="doctorId" [(ngModel)]="form.doctorId" required><option [ngValue]="0" disabled>Select doctor</option>@for (d of activeDoctors; track d.doctorId) { <option [ngValue]="d.doctorId">{{ d.fullName }} · {{ d.departmentName }}</option> }</select></div>
+      <div class="field full"><label for="slotDate">Date *</label><input id="slotDate" name="slotDate" type="date" [(ngModel)]="form.slotDate" [min]="minDate" required></div>
+      <div class="field"><label for="startTime">Start time *</label><input id="startTime" name="startTime" type="time" [(ngModel)]="form.startTime" required></div>
+      <div class="field"><label for="endTime">End time *</label><input id="endTime" name="endTime" type="time" [(ngModel)]="form.endTime" required></div>
+    </div><p class="helper-note">The end time must be later than the start time. A slot cannot overlap another slot assigned to the same doctor.</p><div class="form-actions"><button class="btn btn-light" type="button" (click)="reset()">Clear</button><button class="btn btn-primary" type="submit" [disabled]="slotForm.invalid || activeDoctors.length === 0 || form.doctorId === 0">{{ editingId === null ? 'Create slot' : 'Save changes' }}</button></div></form></div>
+  </section>
+  <section class="card"><div class="card-header"><div><h2>Availability calendar list</h2><p>Available, booked and blocked slots</p></div><span class="result-count">{{ filtered.length }} records</span></div>
+    <div class="list-toolbar"><input class="search-box" type="search" [(ngModel)]="search" name="search" placeholder="Search doctor, date or status"><span class="result-count">{{ filtered.length }} results</span></div>
+    @if (loading) { <div class="loading">Loading availability…</div> } @else if (filtered.length === 0) { <div class="empty-state"><strong>No availability slots found</strong>Create a slot for an active doctor.</div> } @else {
+      <div class="table-wrap"><table><thead><tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+        @for (s of filtered; track s.slotId) { <tr><td class="cell-main">{{ s.doctorName }}</td><td>{{ s.slotDate }}</td><td>{{ s.startTime.slice(0,5) }} – {{ s.endTime.slice(0,5) }}</td><td><span class="pill" [class.available]="s.slotStatus === 'AVAILABLE'" [class.booked]="s.slotStatus === 'BOOKED'" [class.blocked]="s.slotStatus === 'BLOCKED'">{{ s.slotStatus }}</span></td><td><div class="actions"><button class="btn btn-light btn-small" type="button" (click)="toggleDetails(s.slotId)">Details</button><button class="btn btn-light btn-small" type="button" (click)="edit(s)" [disabled]="s.slotStatus !== 'AVAILABLE'">Edit</button><button class="btn btn-danger btn-small" type="button" (click)="remove(s)" [disabled]="s.slotStatus === 'BOOKED' || s.slotStatus === 'BLOCKED'">Remove</button></div></td></tr> @if (expandedId === s.slotId) { <tr class="details-row"><td colspan="5"><div class="detail-strip"><span><b>Slot ID</b>{{ s.slotId }}</span><span><b>Doctor ID</b>{{ s.doctorId }}</span><span><b>Doctor</b>{{ s.doctorName }}</span><span><b>Date</b>{{ s.slotDate }}</span><span><b>Start</b>{{ s.startTime }}</span><span><b>End</b>{{ s.endTime }}</span><span><b>Status</b>{{ s.slotStatus }}</span></div></td></tr> } }
+      </tbody></table></div>
+    }
+  </section>
+</div>
