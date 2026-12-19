@@ -34,7 +34,7 @@ export class AppointmentsComponent implements OnInit {
   loadSlots(): void { this.api.slots('AVAILABLE').subscribe({ next: s => this.availableSlots = s, error: e => this.error = getApiError(e) }); }
 
   book(): void {
-    this.error = ''; this.message = '';
+    this.error = ''; this.message = ' ';
     if (!this.patientId || !this.slotId) { this.error = 'Select an active patient and an available appointment slot.'; return; }
     this.saving = true;
     this.api.bookAppointment({ patientId: this.patientId, slotId: this.slotId, reasonForVisit: this.reasonForVisit }).subscribe({
