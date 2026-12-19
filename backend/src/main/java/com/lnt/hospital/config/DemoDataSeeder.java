@@ -1,12 +1,21 @@
 package com.lnt.hospital.config;
 
-import com.lnt.hospital.entity.*;
-import com.lnt.hospital.repository.*;
+import java.time.LocalDate;
+import java.time.LocalTime;
+
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
-import java.time.LocalDate;
-import java.time.LocalTime;
+
+import com.lnt.hospital.entity.AvailabilitySlot;
+import com.lnt.hospital.entity.Department;
+import com.lnt.hospital.entity.Doctor;
+import com.lnt.hospital.entity.Patient;
+import com.lnt.hospital.entity.SlotStatus;
+import com.lnt.hospital.repository.AvailabilitySlotRepository;
+import com.lnt.hospital.repository.DepartmentRepository;
+import com.lnt.hospital.repository.DoctorRepository;
+import com.lnt.hospital.repository.PatientRepository;
 
 @Component
 @ConditionalOnProperty(name = "app.seed-demo-data", havingValue = "true")
@@ -25,7 +34,7 @@ public class DemoDataSeeder implements CommandLineRunner {
     public void run(String... args) {
         if (departments.count() > 0 || doctors.count() > 0 || patients.count() > 0 || slots.count() > 0) return;
 
-        Department general = new Department();
+        Department general = new  Department();
         general.setDepartmentCode("GEN"); general.setDepartmentName("General Medicine"); general.setLocation("Block A");
         departments.save(general);
 
